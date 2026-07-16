@@ -35,7 +35,7 @@ export function ChampionJoinForm({
 
   function validate() {
     if (!name.trim()) return "Please enter your name.";
-    if (entryFull) return "This campaign is full. 500 entries have already joined.";
+    if (entryFull) return "This campaign has ended because 500 entries have joined.";
     if (!whatsapp.trim()) return "Please enter your WhatsApp number.";
     if (!country) return "Please select your champion country.";
     return "";
@@ -151,7 +151,7 @@ export function ChampionJoinForm({
             }}
             className="rounded-xl bg-[#d71920] px-5 py-4 text-lg font-black text-white shadow-lg shadow-red-700/20 disabled:opacity-60"
           >
-            {entryFull ? "Entry Full" : loading ? "Submitting..." : "Confirm My Champion"}
+            {entryFull ? "Game Ended" : loading ? "Submitting..." : "Confirm My Champion"}
           </button>
         </div>
       </section>

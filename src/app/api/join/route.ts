@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
 
     if ((entryCount ?? 0) >= MAX_PLAYER_ENTRIES) {
       return NextResponse.json(
-        { ok: false, error: "This campaign is full. 500 entries have already joined." },
+        { ok: false, error: "This campaign has ended because 500 entries have joined." },
         { status: 403 },
       );
     }

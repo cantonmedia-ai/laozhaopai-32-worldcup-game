@@ -76,7 +76,7 @@ export default async function FifaLast32Page() {
                 href={entryOpen ? "/join" : "/players"}
                 className="rounded-xl bg-[#d71920] px-6 py-4 text-center text-lg font-black text-white shadow-xl shadow-red-700/25"
               >
-                {entryOpen ? "Join Now" : "Entry Full"}
+                {entryOpen ? "Join Now" : "Game Ended"}
               </Link>
               <Link
                 href="/players"
@@ -103,7 +103,7 @@ export default async function FifaLast32Page() {
               <StatCard label="Prize Limit" value={data.settings.prize_limit} tone="green" />
               <StatCard
                 label="Submission Status"
-                value={entryFull ? "Full" : data.settings.submission_open ? "Open" : "Closed"}
+                value={entryFull ? "Ended" : data.settings.submission_open ? "Open" : "Closed"}
                 tone="dark"
               />
             </div>
