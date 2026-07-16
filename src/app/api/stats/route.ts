@@ -4,7 +4,10 @@ import { MAX_PLAYER_ENTRIES } from "@/lib/champion-guess";
 
 export async function GET() {
   const supabase = createServiceClient();
-  const { count } = await supabase.from("players").select("id", { count: "exact", head: true });
+  const { count } = await supabase
+    .from("players")
+    .select("id", { count: "exact", head: true })
+    .eq("is_disqualified", false);
   const { data: countryRows, error: countryError } = await supabase
     .from("players")
     .select("selected_country, selected_country_code")

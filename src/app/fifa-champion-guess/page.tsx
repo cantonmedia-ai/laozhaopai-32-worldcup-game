@@ -11,8 +11,11 @@ async function loadHomeData() {
   const supabase = createServiceClient();
   const settings = await ensureChampionSettings();
   const [{ count }, { data: players }, { data: recent }] = await Promise.all([
-    supabase.from("players").select("id", { count: "exact", head: true }),
-    supabase.from("players").select("selected_country, selected_country_code").eq("is_disqualified", false),
+    supabase.from("players").select("id", { count: "exact", head: true }).eq("is_disqualified", false),
+    supabase
+      .from("players")
+      .select("selected_country, selected_country_code")
+      .eq("is_disqualified", false),
     supabase
       .from("players")
       .select("name, selected_country, selected_country_code, created_at")

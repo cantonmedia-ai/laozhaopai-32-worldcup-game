@@ -28,7 +28,10 @@ export default async function PlayersPage({
 
   const [{ data: players, count }, { data: countryRows }] = await Promise.all([
     query.order("created_at", { ascending: sort === "oldest" }).limit(200),
-    supabase.from("players").select("selected_country, selected_country_code").eq("is_disqualified", false),
+    supabase
+      .from("players")
+      .select("selected_country, selected_country_code")
+      .eq("is_disqualified", false),
   ]);
 
   const countryStats = Object.values(

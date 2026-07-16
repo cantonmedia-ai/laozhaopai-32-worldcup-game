@@ -19,7 +19,7 @@ export default async function JoinSuccessPage({
       .select("name, selected_country, selected_country_code, created_at")
       .eq("id", params.id ?? "")
       .maybeSingle(),
-    supabase.from("players").select("id", { count: "exact", head: true }),
+    supabase.from("players").select("id", { count: "exact", head: true }).eq("is_disqualified", false),
   ]);
   const country = CHAMPION_COUNTRIES.find((item) => item.name === player?.selected_country);
   const shareText = encodeURIComponent(

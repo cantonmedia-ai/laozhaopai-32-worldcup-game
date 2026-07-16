@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
     const supabase = createServiceClient();
     const { count: playerCount, error: countError } = await supabase
       .from("players")
-      .select("id", { count: "exact", head: true });
+      .select("id", { count: "exact", head: true })
+      .eq("is_disqualified", false);
 
     if (countError) throw countError;
 

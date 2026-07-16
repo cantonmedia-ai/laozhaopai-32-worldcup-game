@@ -7,7 +7,10 @@ export const dynamic = "force-dynamic";
 
 export default async function JoinPage() {
   const supabase = createServiceClient();
-  const { count } = await supabase.from("players").select("id", { count: "exact", head: true });
+  const { count } = await supabase
+    .from("players")
+    .select("id", { count: "exact", head: true })
+    .eq("is_disqualified", false);
   const totalPlayers = count ?? 0;
 
   return (
