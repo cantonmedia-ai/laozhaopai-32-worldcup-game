@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 async function loadHomeData() {
   const supabase = createServiceClient();
   const settings = await ensureChampionSettings();
-  const [{ count }, { data: players }, { data: recent }] = await Promise.all([
-    supabase.from("players").select("id", { count: "exact", head: true }).eq("is_disqualified", false),
+  const [{ count: totalEntries }, { data: players }, { data: recent }] = await Promise.all([
+    supabase.from("players").select("id", { count: "exact", head: true }),
     supabase
       .from("players")
       .select("selected_country, selected_country_code")
@@ -43,7 +43,7 @@ async function loadHomeData() {
 
   return {
     settings,
-    totalPlayers: count ?? 0,
+    totalEntries: totalEntries ?? 0,
     countryStats,
     recent: recent ?? [],
   };
@@ -51,7 +51,7 @@ async function loadHomeData() {
 
 export default async function FifaLast32Page() {
   const data = await loadHomeData();
-  const entryFull = data.totalPlayers >= MAX_PLAYER_ENTRIES;
+  const entryFull = data.totalEntries >= MAX_PLAYER_ENTRIES;
   const entryOpen = data.settings.submission_open && !entryFull;
 
   return (
@@ -96,8 +96,8 @@ export default async function FifaLast32Page() {
           <div className="rounded-2xl border border-white/10 bg-white/10 p-5 shadow-2xl shadow-black/30 backdrop-blur">
             <div className="grid gap-3">
               <StatCard
-                label="Total Players"
-                value={`${data.totalPlayers.toLocaleString()} / ${MAX_PLAYER_ENTRIES}`}
+                label="Total Entries"
+                value={`${data.totalEntries.toLocaleString()} / ${MAX_PLAYER_ENTRIES}`}
                 tone="gold"
               />
               <StatCard label="Prize Limit" value={data.settings.prize_limit} tone="green" />

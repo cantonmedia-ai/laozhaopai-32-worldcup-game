@@ -57,16 +57,15 @@ export async function POST(request: NextRequest) {
 
     const normalizedWhatsapp = normalizeWhatsapp(whatsapp);
     const supabase = createServiceClient();
-    const { count: playerCount, error: countError } = await supabase
+    const { count: entryCount, error: countError } = await supabase
       .from("players")
-      .select("id", { count: "exact", head: true })
-      .eq("is_disqualified", false);
+      .select("id", { count: "exact", head: true });
 
     if (countError) throw countError;
 
-    if ((playerCount ?? 0) >= MAX_PLAYER_ENTRIES) {
+    if ((entryCount ?? 0) >= MAX_PLAYER_ENTRIES) {
       return NextResponse.json(
-        { ok: false, error: "This campaign is full. 500 players have already joined." },
+        { ok: false, error: "This campaign is full. 500 entries have already joined." },
         { status: 403 },
       );
     }

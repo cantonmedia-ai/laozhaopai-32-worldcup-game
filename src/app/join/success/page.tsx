@@ -19,7 +19,7 @@ export default async function JoinSuccessPage({
       .select("name, selected_country, selected_country_code, created_at")
       .eq("id", params.id ?? "")
       .maybeSingle(),
-    supabase.from("players").select("id", { count: "exact", head: true }).eq("is_disqualified", false),
+    supabase.from("players").select("id", { count: "exact", head: true }),
   ]);
   const country = CHAMPION_COUNTRIES.find((item) => item.name === player?.selected_country);
   const shareText = encodeURIComponent(
@@ -47,7 +47,7 @@ export default async function JoinSuccessPage({
           </div>
 
           <div className="mt-5 rounded-2xl bg-yellow-50 p-4">
-            <div className="text-sm font-black text-[#9a6a00]">Total participants</div>
+            <div className="text-sm font-black text-[#9a6a00]">Total entries</div>
             <div className="text-3xl font-black">{(count ?? 0).toLocaleString()}</div>
           </div>
 

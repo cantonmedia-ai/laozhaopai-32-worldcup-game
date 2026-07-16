@@ -4,7 +4,10 @@ import { MAX_PLAYER_ENTRIES } from "@/lib/champion-guess";
 
 export async function GET() {
   const supabase = createServiceClient();
-  const { count } = await supabase
+  const { count: totalEntries } = await supabase
+    .from("players")
+    .select("id", { count: "exact", head: true });
+  const { count: eligiblePlayers } = await supabase
     .from("players")
     .select("id", { count: "exact", head: true })
     .eq("is_disqualified", false);
@@ -40,9 +43,11 @@ export async function GET() {
   ).sort((a, b) => b.count - a.count);
 
   return NextResponse.json({
-    totalPlayers: count ?? 0,
+    totalEntries: totalEntries ?? 0,
+    totalPlayers: totalEntries ?? 0,
+    eligiblePlayers: eligiblePlayers ?? 0,
     maxPlayers: MAX_PLAYER_ENTRIES,
-    entryFull: (count ?? 0) >= MAX_PLAYER_ENTRIES,
+    entryFull: (totalEntries ?? 0) >= MAX_PLAYER_ENTRIES,
     countryStats,
     recentPlayers: recentRows ?? [],
   });

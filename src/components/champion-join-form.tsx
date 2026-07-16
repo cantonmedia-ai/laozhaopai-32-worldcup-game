@@ -35,7 +35,7 @@ export function ChampionJoinForm({
 
   function validate() {
     if (!name.trim()) return "Please enter your name.";
-    if (entryFull) return "This campaign is full. 500 players have already joined.";
+    if (entryFull) return "This campaign is full. 500 entries have already joined.";
     if (!whatsapp.trim()) return "Please enter your WhatsApp number.";
     if (!country) return "Please select your champion country.";
     return "";

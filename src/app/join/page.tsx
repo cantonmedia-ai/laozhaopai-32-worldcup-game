@@ -9,14 +9,13 @@ export default async function JoinPage() {
   const supabase = createServiceClient();
   const { count } = await supabase
     .from("players")
-    .select("id", { count: "exact", head: true })
-    .eq("is_disqualified", false);
-  const totalPlayers = count ?? 0;
+    .select("id", { count: "exact", head: true });
+  const totalEntries = count ?? 0;
 
   return (
     <ChampionShell active="/join">
       <section className="mx-auto max-w-6xl px-4 py-6 md:py-10">
-        <ChampionJoinForm totalPlayers={totalPlayers} maxPlayers={MAX_PLAYER_ENTRIES} />
+        <ChampionJoinForm totalPlayers={totalEntries} maxPlayers={MAX_PLAYER_ENTRIES} />
       </section>
     </ChampionShell>
   );
