@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isValidRedemptionId,
   mapRedeemResult,
   toPublicPrizeResult,
 } from "@/lib/prize-redemption-api";
@@ -61,4 +62,17 @@ it("hashes rate-limit identity without retaining the raw IP", () => {
   expect(fingerprint).toBe(
     buildRateLimitFingerprint("203.0.113.10", "test-agent"),
   );
+});
+
+describe("isValidRedemptionId", () => {
+  it("accepts a UUID redemption ID", () => {
+    expect(isValidRedemptionId("6f2f9ba7-9ad0-4f13-a78e-d6f22f860fd0")).toBe(
+      true,
+    );
+  });
+
+  it("rejects missing or malformed redemption IDs", () => {
+    expect(isValidRedemptionId("")).toBe(false);
+    expect(isValidRedemptionId("not-a-uuid")).toBe(false);
+  });
 });
