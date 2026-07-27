@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { mapRedeemResult } from "@/lib/prize-redemption-api";
+import {
+  mapRedeemResult,
+  toPublicPrizeResult,
+} from "@/lib/prize-redemption-api";
+import { buildRateLimitFingerprint } from "@/lib/prize-lookup-fingerprint";
+import { PRIZE_EXPIRY_ISO } from "@/lib/prize-redemptions";
 
 describe("mapRedeemResult", () => {
   it("maps a successful database redemption", () => {
@@ -28,4 +33,32 @@ describe("mapRedeemResult", () => {
       message,
     });
   });
+});
+
+describe("toPublicPrizeResult", () => {
+  it("returns only masked fields required by the player page", () => {
+    const result = toPublicPrizeResult({
+      name: "Deric Tan",
+      email: "private@example.com",
+      whatsapp: "60123456789",
+      prizeKey: "fifth_prize",
+      redeemedAt: null,
+      expiresAt: PRIZE_EXPIRY_ISO,
+    });
+
+    expect(result.name).toBe("D*******n");
+    expect(result.prizeKey).toBe("fifth_prize");
+    expect(result.status).toBe("available");
+    expect(result).not.toHaveProperty("email");
+    expect(result).not.toHaveProperty("whatsapp");
+  });
+});
+
+it("hashes rate-limit identity without retaining the raw IP", () => {
+  const fingerprint = buildRateLimitFingerprint("203.0.113.10", "test-agent");
+  expect(fingerprint).toHaveLength(64);
+  expect(fingerprint).not.toContain("203.0.113.10");
+  expect(fingerprint).toBe(
+    buildRateLimitFingerprint("203.0.113.10", "test-agent"),
+  );
 });

@@ -51,3 +51,31 @@ export function mapRedeemResult(result: RedeemDatabaseResult): RedeemHttpResult 
     message: "Prize record not found.",
   };
 }
+
+export function toPublicPrizeResult(input: {
+  name: string;
+  email?: string | null;
+  whatsapp?: string;
+  prizeKey: PrizeKey;
+  redeemedAt: string | null;
+  expiresAt: string;
+}): PublicPrizeResult {
+  return {
+    name: maskParticipantName(input.name),
+    prizeKey: input.prizeKey,
+    prize: PRIZE_CATALOG[input.prizeKey],
+    status: redemptionStatus({
+      redeemedAt: input.redeemedAt,
+      expiresAt: input.expiresAt,
+    }),
+    redeemedAt: input.redeemedAt,
+    expiresAt: input.expiresAt,
+  };
+}
+import {
+  PRIZE_CATALOG,
+  maskParticipantName,
+  redemptionStatus,
+  type PrizeKey,
+  type PublicPrizeResult,
+} from "@/lib/prize-redemptions";
