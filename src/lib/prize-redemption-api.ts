@@ -61,7 +61,7 @@ export function toPublicPrizeResult(input: {
   expiresAt: string;
 }): PublicPrizeResult {
   return {
-    name: maskParticipantName(input.name),
+    name: input.name,
     prizeKey: input.prizeKey,
     prize: PRIZE_CATALOG[input.prizeKey],
     status: redemptionStatus({
@@ -80,7 +80,6 @@ export function isValidRedemptionId(value: string) {
 }
 import {
   PRIZE_CATALOG,
-  maskParticipantName,
   redemptionStatus,
   type PrizeKey,
   type PublicPrizeResult,

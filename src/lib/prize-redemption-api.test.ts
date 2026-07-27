@@ -37,7 +37,7 @@ describe("mapRedeemResult", () => {
 });
 
 describe("toPublicPrizeResult", () => {
-  it("returns only masked fields required by the player page", () => {
+  it("returns the full registered name without exposing contact details", () => {
     const result = toPublicPrizeResult({
       name: "Deric Tan",
       email: "private@example.com",
@@ -47,7 +47,7 @@ describe("toPublicPrizeResult", () => {
       expiresAt: PRIZE_EXPIRY_ISO,
     });
 
-    expect(result.name).toBe("D*******n");
+    expect(result.name).toBe("Deric Tan");
     expect(result.prizeKey).toBe("fifth_prize");
     expect(result.status).toBe("available");
     expect(result).not.toHaveProperty("email");
