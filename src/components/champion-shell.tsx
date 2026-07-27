@@ -7,7 +7,16 @@ const navItems = [
   { href: "/prizes", label: "奖品" },
   { href: "/players", label: "参与名单" },
   { href: "/results", label: "开奖结果" },
+  { href: "/check-prize", label: "查询奖品" },
   { href: "/admin-login", label: "Admin" },
+];
+
+const mobileNavItems = [
+  navItems[0],
+  navItems[2],
+  navItems[3],
+  navItems[4],
+  navItems[5],
 ];
 
 export function ChampionShell({
@@ -44,10 +53,10 @@ export function ChampionShell({
             ))}
           </nav>
           <Link
-            href="/join"
+            href="/check-prize"
             className="rounded-lg bg-[#f4c542] px-3 py-2 text-sm font-black text-[#071525] shadow-lg shadow-yellow-500/20"
           >
-            Join Now
+            Check Prize
           </Link>
         </div>
       </header>
@@ -57,7 +66,7 @@ export function ChampionShell({
         <div>Powered by Brainwave AI</div>
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-slate-200 bg-white text-[#071525] shadow-2xl md:hidden">
-        {navItems.slice(0, 5).map((item) => (
+        {mobileNavItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
