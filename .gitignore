@@ -35,6 +35,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# isolated agent workspaces
+/.worktrees/
 supabase/.temp/
 
 # typescript

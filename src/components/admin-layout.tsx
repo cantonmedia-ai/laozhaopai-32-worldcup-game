@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Crown, Gift, LayoutDashboard, LogOut, Users } from "lucide-react";
+import { BadgeCheck, Crown, Gift, LayoutDashboard, LogOut, Users } from "lucide-react";
 import clsx from "clsx";
 import { requireAdminPasswordAccess } from "@/lib/admin-password";
 
@@ -8,6 +8,7 @@ const adminNav = [
   { href: "/admin/players", label: "Players", icon: Users },
   { href: "/admin/results", label: "Champion Result", icon: Crown },
   { href: "/admin/rewards", label: "Winners", icon: Gift },
+  { href: "/admin/redemptions", label: "Redemptions", icon: BadgeCheck },
 ];
 
 export async function AdminLayout({
